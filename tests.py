@@ -2,10 +2,6 @@ import pytest
 
 from main import BooksCollector
 
-@pytest.fixture
-def collector():
-    return BooksCollector()
-
 class TestBooksCollector:
 
     # __init__
@@ -85,3 +81,11 @@ class TestBooksCollector:
         collector.add_book_in_favorites('Идиот')
         collector.add_book_in_favorites('Чайка')
         assert collector.get_list_of_favorites_books() == ['Идиот', 'Чайка']
+ 
+    # get_books_for_children
+
+    @pytest.mark.parametrize('genre', ['Ужасы', 'Детективы'])
+    def test_get_books_for_children_age_rating_genre_excluded(self, collector, genre):
+        collector.add_new_book('Книга')
+        collector.set_book_genre('Книга', genre)
+        assert collector.get_books_for_children() == []
